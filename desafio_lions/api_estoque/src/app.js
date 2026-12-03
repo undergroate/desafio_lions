@@ -1,6 +1,8 @@
 import express from 'express';
 import tratarErro from './middlewares/erro.middleware.js';
 import { criarErro } from './utils/criarerro.js';
+import usuarioService from './services/usuario.service.js';
+
 const app = express();
 
 app.use(express.json());
@@ -16,8 +18,20 @@ app.get('/teste-erro', (req, res) => {
 
 
 
+// rotas de usuários
+app.post('/usuarios', async (req, res, next) => {
+  try {
+    const dados = req.body;
 
+    const usuario = await usuarioService.criarUsuario(dados);
 
+    return res.status(201).json(usuario);
+
+    
+  } catch (error) {
+  return next(error);
+  }
+});
 
 
 
