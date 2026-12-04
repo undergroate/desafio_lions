@@ -11,7 +11,7 @@ async function buscarPorId(id) {
 async function buscarPorEmail(email) {
     const query = await Usuario.findOne({ email: email.trim().toLowerCase() });
 
-    return query.isSelected('senhaHash');
+    return query;
 }
 
 const usuarioRepository = {
