@@ -1,4 +1,5 @@
 import express from 'express';
+import autenticar from './middlewares/autenticacao.middlewares.js';
 import tratarErro from './middlewares/erro.middleware.js';
 import { criarErro } from './utils/criarerro.js';
 import usuarioService from './services/usuario.service.js';
