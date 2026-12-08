@@ -20,7 +20,7 @@ function gerarToken(usuario) {
 
 
     const opcoesDoToken = {
-        expiresIn: '5m'
+        expiresIn: '30m'
     };
 
 
