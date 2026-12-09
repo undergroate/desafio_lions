@@ -5,6 +5,7 @@ import { criarErro } from './utils/criarerro.js';
 import usuarioService from './services/usuario.service.js';
 import authService from './services/auth.service.js';
 import produtoService from './services/produto.service.js';
+import movimentacaoService from './services/movimentacao.service.js';
 
 
 
@@ -77,6 +78,21 @@ app.get('/produto', autenticar, async (req, res, next) => {
     return res.status(200).json(produtos);
 
  } catch (error) {
+    return next(error);
+  }
+});
+
+// rotas de movimentações de produtos
+app.post('/movimentacao', autenticar, async (req, res, next) => {
+  try {
+    const dados = req.body;
+    const usuarioId = req.usuarioId;
+
+const movimentacao = await movimentacaoService.cadastrar(dados, usuarioId);
+
+return res.status(201).json(movimentacao);
+  }catch (error) {
+    console.error(error);
     return next(error);
   }
 });
