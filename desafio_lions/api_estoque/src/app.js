@@ -82,6 +82,24 @@ app.get('/produto', autenticar, async (req, res, next) => {
   }
 });
 
+//rota de busca de produto por movimentação
+app.get('/movimentacao/:id', autenticar, async (req, res, next) => {
+  try {
+    const id = req.query.nome;
+
+    const movimentacao = await movimentacaoService.buscarPorNomeProduto(nome);
+
+    return res.status(200).json(movimentacao);
+
+  } catch (error) {
+    return next(error);
+  }
+});
+
+
+
+
+
 // rotas de movimentações de produtos
 app.post('/movimentacao', autenticar, async (req, res, next) => {
   try {
