@@ -14,7 +14,7 @@ async function consultarPorId(id) {
     return await Produto.findById(id);
 }
 
-async function atualizarPorId(id, produto) {
+async function atualizarPorId(id, dados) {
     return await Produto.findByIdAndUpdate(id, dados, { new: true, runValidators: true });
 
 }

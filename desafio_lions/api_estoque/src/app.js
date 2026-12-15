@@ -26,7 +26,7 @@ app.get('/teste-erro', (req, res) => {
 
 
 // rotas de usuários
-app.post('/usuarios', async (req, res, next) => {
+app.post('/usuario', async (req, res, next) => {
   try {
     const dados = req.body;
 
@@ -86,7 +86,7 @@ app.get('/produto', autenticar, async (req, res, next) => {
 app.post('/movimentacao', autenticar, async (req, res, next) => {
   try {
     const dados = req.body;
-    const usuarioId = req.usuarioId;
+    const usuarioId = req.usuario.id;
 
 const movimentacao = await movimentacaoService.cadastrar(dados, usuarioId);
 
