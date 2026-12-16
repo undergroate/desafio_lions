@@ -13,13 +13,22 @@ async function listarPorId (id) {
     return await movimentacaoModel.findById(id);
 }
 
+async function listarPorProduto (produtoId) {
+    return await movimentacaoModel.find({ 
+    produtoId: produtoId
+    }).populate('produtoId', 'nome')
+    .populate('usuarioId', 'nome');
+}
+
 
 const movimentacaoRepository = {
     cadastrar,
     listar,
-    listarPorId
-
-
+    listarPorId,
+    listarPorProduto
 }
+
+
+
 
 export default movimentacaoRepository;
