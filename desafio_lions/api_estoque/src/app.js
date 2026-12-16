@@ -83,14 +83,14 @@ app.get('/produto', autenticar, async (req, res, next) => {
 });
 
 // rotas de movimentações de produtos
-app.post('/movimentacao', autenticar, async (req, res, next) => {
+app.get('/movimentacao/produto/:Id', autenticar, async (req, res, next) => {
   try {
-    const dados = req.body;
-    const usuarioId = req.usuario.id;
+    const id = req.params.Id;
 
-const movimentacao = await movimentacaoService.cadastrar(dados, usuarioId);
+    const movimentacoes = await movimentacaoService.buscarMovimentacaoPorProduto(id);
 
-return res.status(201).json(movimentacao);
+    return res.status(200).json(movimentacoes);
+  
   }catch (error) {
     console.error(error);
     return next(error);
